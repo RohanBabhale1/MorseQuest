@@ -1,0 +1,374 @@
+body #info span {
+  display: none;
+}
+body #info {
+  padding: 0;
+}
+body #info:before {
+  display: none;
+}
+body .tools {
+  gap: 6px;
+}
+body nav {
+  gap: clamp(12px, 2vw, 36px);
+}
+#profile {
+  color: var(--gold);
+  font-weight: bold;
+  white-space: nowrap;
+}
+#mission {
+  margin-top: 17px;
+  font-size: 14px;
+  color: var(--mint);
+  border: 1px solid #75efd338;
+  border-radius: 24px;
+  background: #75efd30c;
+  padding: 6px 14px;
+}
+#mission:hover,
+.tile:hover {
+  background: #75efd31c;
+}
+.node:not(.active):not(.learned):not(:hover):not(:focus) {
+  filter: brightness(0.85);
+}
+.node.learned .face {
+  filter: drop-shadow(0 0 8px #78ffdc80);
+}
+.node.mastered:not(.active) .face {
+  stroke: #ffd185;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 9px #ffc678ab);
+}
+.node.mastered .halo {
+  opacity: 0.65 !important;
+  stroke: var(--gold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lit {
+    animation: pulse 0.35s ease-out;
+  }
+  @keyframes pulse {
+    from {
+      stroke-dasharray: 1 120;
+    }
+    to {
+      stroke-dasharray: 120 0;
+    }
+  }
+  .meteor {
+    position: fixed;
+    top: 5%;
+    right: 10%;
+    height: 2px;
+    width: 24vw;
+    background: linear-gradient(90deg, white, transparent);
+    box-shadow: -4px 0 10px #ffdf90;
+    pointer-events: none;
+    animation: shoot 1.4s both;
+  }
+  @keyframes shoot {
+    from {
+      transform: rotate(-30deg);
+    }
+    to {
+      transform: translate(-85vw, 50vw) rotate(-30deg);
+      opacity: 0;
+    }
+  }
+}
+#panel {
+  width: min(490px, 94vw);
+  max-height: 88dvh;
+  padding: 24px;
+}
+#dismiss {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff0d;
+}
+#content {
+  margin-top: 18px;
+}
+#content small,
+.tile small {
+  display: block;
+  color: var(--dim);
+  font: 400 13px/1.5 DM;
+}
+#content .tile,
+#content label,
+#content .primary,
+#answers button {
+  border-radius: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  margin-top: 8px;
+  background-color: #97caff08;
+}
+#content .tile:hover,
+#answers button:hover {
+  border-color: var(--mint);
+  background: #75efd312;
+}
+#content .primary {
+  background: var(--mint);
+  color: #092234;
+  font-weight: bold;
+  justify-content: center;
+}
+.tile span,
+#content select,
+#content input[type='checkbox'] {
+  margin-left: auto;
+}
+.tile span,
+.tile em,
+#content h3 {
+  color: var(--mint);
+  font: 700 14px Space;
+}
+#content h3 {
+  margin: 22px 0 10px;
+}
+.metrics,
+#answers,
+.accuracy {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.metrics b,
+.accuracy b {
+  background: #06132575;
+  text-align: center;
+  font: 700 23px Space;
+  padding: 14px 0;
+  border-radius: 12px;
+  color: var(--gold);
+}
+.accuracy {
+  grid-template-columns: repeat(6, 1fr);
+}
+.accuracy b {
+  font-size: 16px;
+  color: var(--mint);
+  padding: 6px 0;
+}
+#answers {
+  grid-template-columns: repeat(4, 1fr);
+}
+#answers button {
+  justify-content: center;
+  font: bold 23px Space;
+  color: var(--mint);
+}
+#content input,
+#content select {
+  background: #09182c;
+  border: 1px solid var(--line);
+  padding: 9px;
+  color: white;
+  font: inherit;
+  border-radius: 9px;
+  min-width: 0;
+}
+#content form input {
+  display: block;
+  width: 100%;
+  margin-bottom: 9px;
+}
+#content input[type='checkbox'] {
+  accent-color: var(--mint);
+  width: 21px;
+  height: 21px;
+}
+#content p {
+  font-size: 14px;
+}
+#content .badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin: 3px;
+  font-size: 13px;
+  color: var(--dim);
+}
+#content .earned {
+  color: var(--gold);
+  border-color: #ffc67877;
+  background: #ffc67810;
+}
+body #example {
+  gap: 6px;
+}
+body #letter {
+  min-width: 0;
+}
+body #entry span {
+  min-width: 0;
+}
+body #entry i {
+  max-width: 100%;
+}
+body .tools #profile {
+  padding-right: 6px;
+}
+body #example .dash {
+  width: clamp(14px, 4vw, 32px);
+}
+@media (max-width: 960px) {
+  #profile span {
+    display: none;
+  }
+  body header {
+    padding-inline: 2%;
+  }
+  body .tools {
+    gap: 0;
+  }
+  body nav {
+    gap: 8px;
+  }
+  body h1 {
+    font-size: 19px;
+  }
+  body h1 svg {
+    width: 28px;
+  }
+}
+@media (max-width: 800px) {
+  #mission,
+  #answers {
+    grid-column: 1/-1;
+    margin: 0;
+    justify-self: center;
+  }
+  #mission {
+    padding: 3px 12px;
+    font-size: 12px;
+  }
+  #answers {
+    width: 100%;
+  }
+  body #example .dash {
+    width: 16px;
+  }
+  body #example {
+    gap: 3px;
+  }
+  body #entry {
+    gap: 3px;
+  }
+  body #entry .dash {
+    max-width: 100%;
+  }
+  body aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body .target:has(~ #answers:not([hidden])) {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 551px) and (max-width: 740px) {
+  body h1 {
+    font-size: 0;
+    gap: 0;
+  }
+  body nav {
+    font-size: 13px;
+  }
+  body .tools button {
+    min-width: 30px;
+  }
+}
+@media (max-width: 550px) {
+  body header {
+    padding-inline: 4%;
+  }
+  body nav {
+    gap: 0;
+    font-size: 13px;
+  }
+  body .tools button {
+    min-width: 30px;
+  }
+  body aside {
+    row-gap: 10px;
+  }
+  #panel {
+    padding: 16px;
+  }
+}
+@media (max-width: 360px) {
+  body h1 {
+    font-size: 16px;
+    gap: 4px;
+  }
+  body nav {
+    font-size: 12px;
+  }
+  body #example .dash {
+    width: 12px;
+  }
+}
+
+#challenges svg {
+  width: 14px;
+  height: 14px;
+}
+#challenges {
+  gap: 4px;
+}
+#mission.phrase {
+  gap: 2px;
+  color: var(--dim);
+  font: bold 15px Space;
+}
+#mission.phrase span {
+  white-space: pre;
+}
+#mission .sent {
+  color: var(--mint);
+}
+#mission .current {
+  color: var(--gold);
+  box-shadow: 0 2px var(--gold);
+}
+.tiles em {
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #75efd313;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.tiles .tile:nth-child(3n) em,
+.tiles .tile:nth-child(4) em {
+  color: var(--gold);
+  background: #ffc67814;
+}
+.tiles .tile:nth-child(2) em,
+.tiles .tile:nth-child(5) em {
+  color: #bcb7ff;
+  background: #bcb7ff16;
+}
+.tiles .tile span {
+  color: var(--dim);
+}
+@media (max-width: 380px) {
+  #content .tile {
+    gap: 9px;
+    padding-inline: 10px;
+  }
+}

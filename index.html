@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091322">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="quest.css">
+<title>MorseQuest — Morse code practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-hidden="true" id="sky"></canvas>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="paste" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="2.5" width="8" height="5" rx="1.5"/><path d="M9 12h6m-6 4h4"/></symbol>
+<symbol id="exchange" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="halt" viewBox="0 0 24 24"><rect width="13" height="13" rx="1.5" x="5.5" y="5.5" fill="currentColor"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.3.8-1.5 1.2-1.5 2.3m0 3v.1"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 5H20Q22 5 22 7V17Q22 19 20 19H9L2 12Z M12 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 1 3.35 7.2L23 9.25l-5.6 5.45L18.85 22 12 18.4 5.15 22l1.45-7.3L1 9.25l7.65-1.05Z"/></symbol>
+</svg>
+<header>
+<h1><svg viewBox="0 0 48 42" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="m3 35 15-24 14 24h-8l-6-10-6 10H3m22-12 5-8 14 20h-6"/><circle cx="32" cy="6.5" r="4" fill="var(--gold)"/></svg>MorseQuest</h1>
+<nav aria-label="MorseQuest modes"><button id="quest" aria-pressed="true">Quest</button><button id="challenges">Modes <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button id="free" aria-pressed="false">Free play</button><button id="translate" aria-pressed="false">Translator</button></nav>
+<div class="tools"><button id="profile" aria-label="Your progress"><svg viewBox="0 0 24 24"><path d="M4 20v-7m7 7V4m7 16V9" stroke-width="3"/></svg><span></span></button><button id="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button><button id="sound" title="Mute audio" aria-label="Mute audio"><svg><use href="#audio"/></svg></button><button id="info" aria-label="How to play"><svg><use href="#help"/></svg><span>How to play</span></button></div>
+</header>
+<main id="game">
+<section aria-label="Morse signal map">
+<svg viewBox="-380 -380 760 760" id="map" aria-label="Interactive Morse alphabet. Start at the center and follow each branch outward."></svg>
+<div class="legend"><span><i class="dot"></i>Dot <b>·</b> Tap</span><span><i class="dash"></i>Dash <b>·</b> Hold</span></div>
+</section>
+<aside>
+<div class="progress"><div class="row"><div id="round"></div><div id="score"></div></div><div id="track"><div></div></div></div>
+<button id="mission"></button><div class="target">
+<div id="label" class="eyebrow">Target letter</div>
+<div class="stage"><button id="listen" title="Hear the letter" aria-label="Hear the letter"><svg><use href="#audio"/></svg></button>
+<div id="letter"></div><button id="skip" title="Skip letter" aria-label="Skip letter"></button></div>
+<div id="example" class="signals"></div>
+</div>
+<div class="input">
+<div class="row"><span class="eyebrow">Your signal</span><button id="erase" title="Undo" aria-label="Undo"><svg><use href="#back"/></svg></button></div>
+<div id="entry" class="signals"></div>
+</div>
+<div id="answers" hidden></div><button id="key" aria-label="Space. Tap for a dot, hold for a dash"><svg viewBox="0 0 28 16"><path d="M2 5v7h24V5"/></svg><span>Space</span></button>
+<div id="status" aria-live="polite"></div>
+<div id="messageActions" hidden>
+<button id="copyFree"><svg><use href="#copy"/></svg>Copy text</button>
+<button id="sendFree"><svg><use href="#exchange"/></svg>Translate</button>
+</div>
+</aside>
+</main>
+<main id="translator" hidden>
+<div class="workbench">
+<div class="row heading"><h2>Translator</h2><button id="clearBoth"><svg><use href="#x"/></svg>Clear all</button></div>
+<p class="intro">Type, paste or tap out a message.</p>
+<div class="editors">
+<div class="editor">
+<div class="row"><label for="plain">Text</label><button id="pasteText"><svg><use href="#paste"/></svg>Paste</button></div>
+<textarea id="plain" placeholder="Enter your message…" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="tips"></textarea>
+<div class="row actions"><span class="count" id="textCount">0 characters</span><button class="copy" id="copyText" disabled><svg><use href="#copy"/></svg>Copy text</button></div>
+</div>
+<div class="exchange" aria-hidden="true"><svg><use href="#exchange"/></svg></div>
+<div class="editor">
+<div class="row"><label for="morse">Morse code</label><button id="pasteMorse"><svg><use href="#paste"/></svg>Paste</button></div>
+<textarea id="morse" placeholder="... --- ..." spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-describedby="tips"></textarea>
+<div class="row actions"><button id="hear" disabled><svg><use href="#play"/></svg>Listen</button><button class="copy" id="copyMorse" disabled><svg><use href="#copy"/></svg>Copy Morse</button></div>
+</div>
+</div>
+<div id="keyPanel" role="group" aria-label="Morse key">
+<div class="keySettings">
+<button id="useSpace" role="switch" aria-checked="true"><span class="switchTrack"></span>Use spacebar</button>
+<div class="keyLegend"><span><i class="dot"></i>Tap</span><span><i class="dash"></i>Hold</span></div>
+</div>
+<button id="sendKey" aria-label="Space. Tap for a dot, hold for a dash" aria-describedby="timing"><svg viewBox="0 0 28 16"><path d="M2 5v7h24V5"/></svg><span>Space</span></button>
+<div class="keyActions">
+<button id="letterGap" title="Start a new letter">Letter</button>
+<button id="wordGap" title="Start a new word">Word <b>/</b></button>
+<button id="undoKey" title="Undo last signal or separator" aria-label="Undo last signal or separator"><svg><use href="#back"/></svg></button>
+</div>
+</div>
+<div id="tips"><span id="timing">Pause <strong>1 s</strong> between letters or <strong>2.2 s</strong> between words.</span> In Morse, a space separates letters and <strong>/</strong> separates words.</div>
+<div id="warning" role="status"></div>
+</div>
+</main>
+<div id="notice" role="status" hidden></div>
+<dialog id="guide">
+<div class="row"><h2>How to play</h2><button aria-label="Close help" onclick="guide.close()"><svg><use href="#x"/></svg></button></div>
+<p>Start at the triangle in the center. Follow the connected letters outward, one ring per beep. Select a letter to see its path and use the speaker to hear it.</p>
+<div class="lesson"><i class="dot"></i><div><strong>Dot</strong> &nbsp; Tap Space briefly.</div><i class="dash"></i><div><strong>Dash</strong> &nbsp; Hold Space until it turns gold.</div></div>
+<p>Use the keyboard or the on-screen key. Pause for the configured letter interval to finish a letter. Backspace undoes your last signal.</p>
+<p><strong>Quest</strong> awards 10 points per correct signal with combo bonuses. Select the mission above the target to change lessons. Three correct answers turn a letter gold. In Listening, replay with Space and answer by typing a letter or choosing it on the map. In <strong>Free play</strong>, pause for the configured word interval between words.</p>
+<p><strong>Translator</strong> converts text and Morse in either direction. Use A–Z, digits and common punctuation. For example, <strong>... --- ...</strong> means SOS.</p><p>Tap the Translator key or hold it for a dash. When <strong>Use spacebar</strong> is on, Space also sends beeps outside the text fields. Use Letter or Word to separate signals immediately. Type <strong>/</strong> in Text to send a literal slash (<strong>-..-.</strong>).</p>
+<button class="close" onclick="guide.close()">Got it</button>
+</dialog>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="row"><h2 id="panelTitle"></h2><button id="dismiss" aria-label="Close">&#10005;</button></div><div id="content"></div></dialog>
+<script src="sky.js"></script>
+<script src="game.js"></script>
+<script src="quest.js"></script>
+<script src="translator.js"></script>
+<script src="morse-key.js"></script>
+<script src="profile.js"></script>
+</body></html>
