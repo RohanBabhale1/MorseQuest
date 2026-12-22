@@ -4,11 +4,11 @@ An offline-capable Morse game and translator. Anyone can play immediately. Progr
 
 ## Run locally
 
-From this directory with Python 3 installed, run `python -m http.server 8080 --bind 127.0.0.1`. Open [MorseQuest](http://127.0.0.1:8080/) or the [translator](http://127.0.0.1:8080/#translator).
+From this directory with Python 3 installed, run `python -m http.server 8080 --bind 127.0.0.1 --directory public`. Open [MorseQuest](http://127.0.0.1:8080/) or the [translator](http://127.0.0.1:8080/#translator).
 
 ## Static deployment
 
-Serve this directory at the root of an HTTPS site. The entry point is index.html. There are no build steps, API keys, local persistence, databases or server functions. Keep assets and font licenses together. The service worker caches the game after the first successful online load.
+Serve the contents of `public/` at the root of an HTTPS site. The entry point is index.html. There are no build steps, API keys, accounts, databases or server functions. Keep assets and font licenses together. The service worker caches the game after the first successful online load.
 
 ## Play
 
@@ -29,6 +29,26 @@ node tests/browser.cjs
 ```
 
 The browser suite starts its own server on port 18943 using Python 3. It exercises navigation, input, lesson completion, local persistence, offline loading and responsive widths.
+
+## Project structure
+
+```text
+MorseQuest/
+├── public/                 Static website and deployment root
+│   ├── assets/
+│   │   ├── fonts/          Local fonts and their licenses
+│   │   └── icons/          Browser and installation icons
+│   ├── css/                Layout and game styles
+│   ├── js/                 Game, audio, translation and progress
+│   ├── index.html          Entry point
+│   ├── manifest.webmanifest
+│   └── sw.js               Offline cache
+├── tests/                  Conversion and browser tests
+├── README.md
+└── vercel.json             Static deployment settings
+```
+
+Keep the Vercel project root at the repository root. The output directory is set to `public` in `vercel.json`.
 
 ## Files
 

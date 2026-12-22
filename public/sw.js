@@ -1,8 +1,23 @@
-const version = 'morsequest-v2-2';
-const files =
-  './ index.html style.css quest.css game.js sky.js translator.js morse-key.js quest.js profile.js manifest.webmanifest icon.svg icon192.png icon512.png DMSans_400Regular.ttf DMSans_700Bold.ttf SpaceGrotesk_700Bold.ttf'.split(
-    ' ',
-  );
+const version = 'morsequest-v2-3';
+const files = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'assets/fonts/DMSans_400Regular.ttf',
+  'assets/fonts/DMSans_700Bold.ttf',
+  'assets/fonts/SpaceGrotesk_700Bold.ttf',
+  'assets/icons/icon.svg',
+  'assets/icons/icon192.png',
+  'assets/icons/icon512.png',
+  'css/quest.css',
+  'css/style.css',
+  'js/game.js',
+  'js/morse-key.js',
+  'js/profile.js',
+  'js/quest.js',
+  'js/sky.js',
+  'js/translator.js'
+];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(version).then((c) => c.addAll(files))));
 self.addEventListener('activate', (e) =>
   e.waitUntil(

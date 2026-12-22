@@ -7,7 +7,7 @@ const port = 18943,
   origin = 'http://127.0.0.1:' + port;
 const server = spawn(process.platform === 'win32' ? 'python' : 'python3',
   ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], {
-    cwd: path.resolve(__dirname, '..'),
+    cwd: path.resolve(__dirname, '..', 'public'),
     windowsHide: true,
     stdio: 'ignore',
   });
@@ -20,6 +20,9 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3',
       errors = [];
     p.on('request', req => {
       if (req.method() !== 'GET' || !req.url().startsWith(origin + '/') || req.url().includes('/api')) errors.push(req.url());
+    });
+    p.on('response', response => {
+      if (response.status() >= 400) errors.push(response.url());
     });
     p.on('pageerror', (e) => errors.push(e.message));
     p.setDefaultTimeout(5000);

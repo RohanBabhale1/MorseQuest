@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
-const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+const read=name=>fs.readFileSync(path.join(__dirname,'..','public','js',name),'utf8');
 // Load the standalone conversion and timing functions without the browser UI.
 const logic=read('game.js').split('const angles')[0]+read('translator.js').split('const plain=')[0]+read('morse-key.js').split('function wireTranslatorKey')[0];
 const {translateValue,morseTable,nextGap}=new Function(logic+';return {translateValue,morseTable,nextGap}')();
