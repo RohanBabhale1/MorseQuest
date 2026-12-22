@@ -1,26 +1,105 @@
 # MorseQuest
 
-An offline-capable Morse game and translator. Anyone can play immediately. Progress and preferences stay in the current browser on this device. Clearing site data resets them. If browser storage is blocked, play continues in memory.
+Learn Morse code by tapping out letters, tracing their paths across a constellation map, and recognizing them by ear. Play with a keyboard, mouse, or touchscreen. No sign-up required.
+
+**[Play MorseQuest](https://playmorsequest.vercel.app/)** · [Free play](https://playmorsequest.vercel.app/#free-play) · [Morse translator](https://playmorsequest.vercel.app/#translator)
+
+![MorseQuest in Explore mode, showing the highlighted path to L and its dot-dash-dot-dot pattern](docs/images/morsequest.png)
+
+## Send your first message
+
+Open **Quest** and try the first two letters.
+
+1. **E** (`.`) — Tap Space or the on-screen key, then pause for one second.
+2. **T** (`-`) — Hold the key until it turns gold, release, then pause again.
+
+To practice a whole message, open **Free play** and send **SOS** (`... --- ...`). Tap three times for S, hold three times for O, then tap three times for S. Pause between letters. Use Backspace or the undo button to remove a signal.
+
+Select any letter on the map to explore its path from the center. The speaker button plays the pattern. A gold ring marks a letter you've answered correctly three times.
+
+## Choose a mode
+
+| Mode | How to play |
+| --- | --- |
+| Quest | Work through eight lessons covering letters, numbers, punctuation, phrases, and listening. Select the lesson name to jump ahead or revisit a level. |
+| Listening | Identify ten letters by ear. Press Space to replay, then type a letter or select it on screen. |
+| Time Attack | Send as many letters as you can in 60 seconds. The first tap starts the clock. |
+| Survival | Send letters from memory with three lives and no visual hints. |
+| Word Challenge | Transmit a short message one letter at a time. |
+| Daily Challenge | Try the same 12 signals as everyone else. A new sequence appears at midnight UTC. |
+| Practice misses | Revisit letters you've missed, starting with your lowest accuracy. This option appears after a mistake. |
+| Free play | Use the key to compose a message, then copy it or send it to the translator. |
+
+### Translator
+
+Type in either field to convert between text and Morse code. The translator supports A–Z, digits, and common punctuation. You can also key in signals, listen to the result, or copy either field.
+
+In Morse input, spaces separate letters and `/` separates words. In plain text, a literal slash is encoded as `-..-.`.
+
+```text
+SOS HELP
+... --- ... / .... . .-.. .--.
+```
+
+### Timing and progress
+
+Open **Settings** using the sliders icon to adjust key timing, playback speed, tone, and vibration on supported devices.
+
+| Timing preset | Hold for a dash | Pause between letters | Pause between words |
+| --- | ---: | ---: | ---: |
+| Beginner (default) | 230 ms | 1 s | 2.2 s |
+| Intermediate | 180 ms | 0.7 s | 1.6 s |
+| Expert | 140 ms | 0.45 s | 1.05 s |
+
+Open the **bar chart** to see achievements, streaks, and accuracy by letter. Correct answers earn 10 XP plus up to 10 bonus XP for consecutive hits. Every 200 XP adds a player level. Streaks count consecutive UTC days with a correct answer.
+
+Progress and preferences stay in the current browser on this device. Switching Quest lessons replaces the current checkpoint. Clearing site data resets progress. If storage is blocked, progress lasts until the page closes.
 
 ## Run locally
 
-From this directory with Python 3 installed, run `python -m http.server 8080 --bind 127.0.0.1 --directory public`. Open [MorseQuest](http://127.0.0.1:8080/) or the [translator](http://127.0.0.1:8080/#translator).
+MorseQuest uses HTML, CSS, and vanilla JavaScript. There is no build step, database, or API key. With Git and Python 3 installed, run the following from a terminal.
 
-## Static deployment
+```sh
+git clone https://github.com/RohanBabhale1/MorseQuest.git
+cd MorseQuest
+python -m http.server 8080 --bind 127.0.0.1 --directory public
+```
 
-Serve the contents of `public/` at the root of an HTTPS site. The entry point is index.html. There are no build steps, API keys, accounts, databases or server functions. Keep assets and font licenses together. The service worker caches the game after the first successful online load.
+Open [localhost on port 8080](http://127.0.0.1:8080/). Use `python3` if that's the Python 3 command on your system. Stop the server with Ctrl+C.
 
-## Play
+## Project structure
 
-- Tap Space or the large key for a dot. Hold until gold for a dash. Backspace removes a signal. A pause commits the letter. The sliders in the header control timing, playback speed, pitch and vibration.
-- Quest starts with E and T. Complete all targets to advance. Select the lesson name to jump to any level. Selecting another lesson replaces the current checkpoint. A gold ring marks three correct answers.
-- Modes opens Listening, Time Attack, Survival, Word Challenge, Daily Challenge and practice for missed letters. The daily sequence changes at midnight UTC. In Listening, press Space to replay and type a letter or select it. Time Attack starts on the first tap.
-- Free play decodes letters. Use Translator for numbers, punctuation, playback, copy and paste. Clipboard access may require permission.
-- The bar chart opens the progress dashboard. Correct answers earn 10 XP plus up to 10 combo points. Each 200 XP adds a level. Streaks count UTC days with correct answers.
+```text
+MorseQuest/
+├── docs/images/             README screenshots
+├── public/                  Static site root
+│   ├── assets/
+│   │   ├── fonts/           DM Sans and Space Grotesk with licenses
+│   │   └── icons/           Browser and installation icons
+│   ├── css/                 Responsive layout and game styles
+│   ├── js/
+│   │   ├── game.js          Signal map, key input, and audio
+│   │   ├── quest.js         Lessons, challenges, scoring, and preferences
+│   │   ├── profile.js       Progress dashboard and achievements
+│   │   ├── sky.js           Night landscape
+│   │   ├── translator.js    Conversion, playback, and navigation
+│   │   └── morse-key.js     Manual translator input and spacing
+│   ├── index.html
+│   ├── manifest.webmanifest
+│   └── sw.js                Offline cache
+├── tests/                   Conversion and browser tests
+└── vercel.json              Deployment settings
+```
 
 ## Tests
 
-Run `node tests/morse.cjs` for table conversions and spacing. For the browser suite, install playwright-core in a temporary directory and use Microsoft Edge.
+Run the conversion and signal spacing checks with Node.js 18 or later.
+
+```sh
+node tests/morse.cjs
+```
+
+The browser suite uses Playwright Core, Microsoft Edge, and Python 3. These PowerShell commands install the test dependency in a temporary folder.
 
 ```powershell
 npm.cmd install --prefix "$env:TEMP\mq-browser-check" playwright-core
@@ -28,33 +107,14 @@ $env:NODE_PATH = "$env:TEMP\mq-browser-check\node_modules"
 node tests/browser.cjs
 ```
 
-The browser suite starts its own server on port 18943 using Python 3. It exercises navigation, input, lesson completion, local persistence, offline loading and responsive widths.
+The suite starts a local server on port 18943 and checks gameplay, all eight lessons, translation, responsive layouts, saved progress, and offline loading.
 
-## Project structure
+## Deployment and offline play
 
-```text
-MorseQuest/
-├── public/                 Static website and deployment root
-│   ├── assets/
-│   │   ├── fonts/          Local fonts and their licenses
-│   │   └── icons/          Browser and installation icons
-│   ├── css/                Layout and game styles
-│   ├── js/                 Game, audio, translation and progress
-│   ├── index.html          Entry point
-│   ├── manifest.webmanifest
-│   └── sw.js               Offline cache
-├── tests/                  Conversion and browser tests
-├── README.md
-└── vercel.json             Static deployment settings
-```
+Vercel tracks the `main` branch of this repository. Keep the project root at the repository root. [vercel.json](vercel.json) sets the output directory to `public`. For other static hosts, serve the contents of `public/` over HTTPS.
 
-Keep the Vercel project root at the repository root. The output directory is set to `public` in `vercel.json`.
+The service worker caches the game for offline play after the first successful online load. When changing cached assets, bump the cache version in [public/sw.js](public/sw.js). Update its file list whenever assets are added, moved, or removed.
 
-## Files
+## Fonts
 
-- index.html, style.css, quest.css and sky.js define the interface and landscape.
-- game.js handles the compass, key and sound. quest.js manages rounds, lessons and preferences.
-- translator.js and morse-key.js handle conversion, clipboard controls, playback and manual entry.
-- profile.js displays progress and achievements.
-- sw.js, manifest.webmanifest and the icons support installation and offline play. Bump the cache version in sw.js when changing cached assets.
-- Keep the DM Sans and Space Grotesk licenses with the bundled fonts.
+The game bundles [DM Sans](public/assets/fonts/dm-sans-license.txt) and [Space Grotesk](public/assets/fonts/space-grotesk-license.txt). Keep both licenses with the font files when redistributing the site.
